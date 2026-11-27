@@ -19,7 +19,6 @@ import {
   Zap
 } from 'lucide-react';
 import api from '../services/api';
-import campusBg from '../assets/campus_bg.jpg';
 
 export default function LoginView({ onLoginSuccess }) {
   const [mode, setMode] = useState('login'); // 'login' or 'register'
@@ -158,23 +157,10 @@ export default function LoginView({ onLoginSuccess }) {
   };
 
   return (
-    <div className="min-h-screen bg-[#070a12] text-slate-100 flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-8 selection:bg-indigo-500 selection:text-white relative overflow-hidden">
-      {/* Immersive Architectural Campus Background (Zoomed Out & Balanced) */}
-      <div 
-        className="absolute inset-0 bg-cover bg-no-repeat pointer-events-none transition-transform duration-700 brightness-95 contrast-105 saturate-110"
-        style={{ 
-          backgroundImage: `url(${campusBg})`,
-          backgroundPosition: 'center 35%'
-        }}
-      />
-
-      {/* Balanced Cinematic Lighting: Soft Vignette & Subtle Navy Tint */}
-      <div className="absolute inset-0 bg-gradient-to-b from-slate-950/45 via-[#090d18]/65 to-[#060911]/90 pointer-events-none" />
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_transparent_25%,_rgba(7,10,18,0.70)_100%)] pointer-events-none" />
-
-      {/* Subtle Ambient Color Accents */}
-      <div className="absolute top-12 left-1/2 -translate-x-1/2 w-[520px] h-64 bg-indigo-500/15 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-10 right-1/4 w-80 h-80 bg-purple-500/10 rounded-full blur-3xl pointer-events-none" />
+    <div className="min-h-screen bg-[#090d16] bg-mesh-pattern text-slate-100 flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-8 selection:bg-indigo-500 selection:text-white relative overflow-hidden">
+      {/* Ambient background glows */}
+      <div className="absolute top-10 left-1/2 -translate-x-1/2 w-96 sm:w-[550px] h-96 bg-indigo-600/10 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute bottom-10 left-1/4 w-80 h-80 bg-purple-600/10 rounded-full blur-3xl pointer-events-none" />
 
       {/* Header Brand */}
       <div className="sm:mx-auto sm:w-full sm:max-w-md text-center relative z-10">
@@ -218,7 +204,7 @@ export default function LoginView({ onLoginSuccess }) {
 
       {/* Main Glass Card */}
       <div className="mt-6 sm:mx-auto sm:w-full sm:max-w-lg relative z-10">
-        <div className="bg-[#0c101c]/85 backdrop-blur-2xl py-8 px-6 sm:px-10 border border-white/[0.12] rounded-3xl shadow-2xl shadow-black/90 space-y-6">
+        <div className="bg-[#0c101c]/80 backdrop-blur-xl py-8 px-6 sm:px-10 border border-white/[0.08] rounded-3xl shadow-2xl shadow-black/80 space-y-6">
           
           {errorMsg && (
             <div className="p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs font-medium flex items-center space-x-2 animate-fadeIn">

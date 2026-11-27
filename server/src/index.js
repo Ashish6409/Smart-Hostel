@@ -52,12 +52,22 @@ setInterval(async () => {
   }
 }, 60000);
 
-app.listen(PORT, '0.0.0.0', async () => {
+const server = app.listen(PORT, '0.0.0.0', async () => {
   console.log(`🚀 Smart Hostel Backend Server running on http://localhost:${PORT}`);
   try {
     await checkAndTriggerPredictiveAlerts(prisma);
     console.log(`✅ Predictive Maintenance Engine initialized.`);
   } catch (e) {
     console.warn(`Could not run initial predictive check: ${e.message}`);
+  }
+});
+
+server.on('error', (err) => {
+  if (err.code === 'EADDRINUSE') {
+    console.error(`\n❌ Error: Port ${PORT} is already in use by another running server or background process.`);
+    console.error(`👉 Close any other open terminal running the backend or run: npx kill-port ${PORT}\n`);
+    process.exit(1);
+  } else {
+    console.error('Server error:', err);
   }
 });
