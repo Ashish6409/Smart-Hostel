@@ -1,25 +1,14 @@
 import React, { useState, useEffect } from 'react';
-import { 
-  Utensils, 
-  Sparkles, 
-  TrendingDown, 
-  TrendingUp, 
-  Calendar, 
-  Leaf, 
-  AlertCircle,
-  Clock,
-  CheckCircle,
-  DollarSign
-} from 'lucide-react';
-import { 
-  AreaChart, 
-  Area, 
-  XAxis, 
-  YAxis, 
-  CartesianGrid, 
-  Tooltip, 
+import { CheckCircle2 } from 'lucide-react';
+import {
+  AreaChart,
+  Area,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip,
   ResponsiveContainer,
-  Legend 
+  Legend
 } from 'recharts';
 import api from '../services/api';
 
@@ -32,7 +21,6 @@ export default function MessDemandView({ currentUser }) {
   const [historyLogs, setHistoryLogs] = useState([]);
   const [loading, setLoading] = useState(true);
 
-  // Student Leave Pass form
   const [leaveStart, setLeaveStart] = useState('');
   const [leaveEnd, setLeaveEnd] = useState('');
   const [leaveReason, setLeaveReason] = useState('Weekend home visit');
@@ -45,7 +33,9 @@ export default function MessDemandView({ currentUser }) {
 
   const fetchPrediction = async () => {
     try {
-      const res = await api.get(`/mess/predict?mealType=${mealType}&dayOfWeek=${dayOfWeek}&isExamPeriod=${isExamPeriod}`);
+      const res = await api.get(
+        `/mess/predict?mealType=${mealType}&dayOfWeek=${dayOfWeek}&isExamPeriod=${isExamPeriod}`
+      );
       setPrediction(res.data);
     } catch (err) {
       console.error(err);
@@ -66,7 +56,7 @@ export default function MessDemandView({ currentUser }) {
   const handleLeaveSubmit = async (e) => {
     e.preventDefault();
     if (!leaveStart || !leaveEnd) {
-      alert('Please select leave start and end dates');
+      alert('Select leave start and end dates');
       return;
     }
     setLeaveSubmitting(true);
@@ -77,7 +67,7 @@ export default function MessDemandView({ currentUser }) {
         reason: leaveReason,
         skipMeals: true
       });
-      alert('Leave pass approved! Mess kitchen headcount automatically updated.');
+      alert('Leave notice recorded. Mess headcount updated.');
       setLeaveStart('');
       setLeaveEnd('');
       fetchPrediction();
@@ -90,28 +80,26 @@ export default function MessDemandView({ currentUser }) {
 
   return (
     <div className="space-y-6">
-      {/* Title */}
       <div>
-        <div className="flex items-center space-x-2 text-emerald-400 font-semibold text-xs uppercase tracking-wider">
-          <Utensils className="w-4 h-4" />
-          <span>Pillar 3 • Machine Learning Demand Forecasting</span>
-        </div>
-        <h1 className="text-2xl font-extrabold text-white mt-1">Mess Demand Prediction Engine</h1>
-        <p className="text-xs text-slate-400">
-          Predicts meal headcount using day-of-week seasonality, leave deductions, and confidence intervals to prevent food waste.
+        <h1 className="text-2xl font-medium text-[#ededed] tracking-tight">
+          Mess Demand Forecast
+        </h1>
+        <p className="text-sm text-[#a1a1a6] mt-1">
+          Meal headcount forecast based on day of week, approved student leaves, and exam turnout.
         </p>
       </div>
 
-      {/* Control Filters Bar */}
-      <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-4">
-        {/* Meal Type */}
-        <div className="flex items-center space-x-1 bg-slate-950 p-1 rounded-xl border border-slate-800">
+      {/* Filters */}
+      <div className="bg-[#191b1f] border border-[#ededed]/[0.08] rounded-xl p-3 flex flex-wrap items-center justify-between gap-3">
+        <div className="flex items-center gap-1 bg-[#141518] p-1 rounded-lg border border-[#ededed]/[0.08]">
           {['Breakfast', 'Lunch', 'Dinner'].map((m) => (
             <button
               key={m}
               onClick={() => setMealType(m)}
-              className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
-                mealType === m ? 'bg-emerald-600 text-white' : 'text-slate-400 hover:text-white'
+              className={`px-3 py-1.5 rounded-md text-xs font-medium transition-colors duration-150 cursor-pointer ${
+                mealType === m
+                  ? 'bg-[#22252a] text-[#ededed]'
+                  : 'text-[#7e8088] hover:text-[#ededed]'
               }`}
             >
               {m}
@@ -119,189 +107,213 @@ export default function MessDemandView({ currentUser }) {
           ))}
         </div>
 
-        {/* Day of Week */}
-        <div className="flex items-center space-x-1 overflow-x-auto pb-1 sm:pb-0">
-          {['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'].map((d) => (
-            <button
-              key={d}
-              onClick={() => setDayOfWeek(d)}
-              className={`px-2.5 py-1 rounded-lg text-xs font-semibold whitespace-nowrap transition-all ${
-                dayOfWeek === d ? 'bg-indigo-600 text-white shadow-md' : 'bg-slate-950 text-slate-400 hover:text-white border border-slate-800'
-              }`}
-            >
-              {d.slice(0, 3)}
-            </button>
-          ))}
+        <div className="flex items-center gap-1 overflow-x-auto pb-1 sm:pb-0">
+          {['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'].map(
+            (d) => (
+              <button
+                key={d}
+                onClick={() => setDayOfWeek(d)}
+                className={`px-2.5 py-1.5 rounded-md text-xs font-medium whitespace-nowrap transition-colors duration-150 cursor-pointer ${
+                  dayOfWeek === d
+                    ? 'bg-[#22252a] text-[#e5a93c] border border-[#ededed]/[0.12]'
+                    : 'bg-[#141518] text-[#7e8088] hover:text-[#ededed] border border-[#ededed]/[0.08]'
+                }`}
+              >
+                {d.slice(0, 3)}
+              </button>
+            )
+          )}
         </div>
 
-        {/* Exam Toggle */}
-        <label className="flex items-center space-x-2 text-xs font-semibold text-slate-300 cursor-pointer bg-slate-950 px-3 py-1.5 rounded-xl border border-slate-800">
+        <label className="flex items-center gap-2 text-xs text-[#a1a1a6] cursor-pointer bg-[#141518] px-3 py-1.5 rounded-lg border border-[#ededed]/[0.08]">
           <input
             type="checkbox"
             checked={isExamPeriod}
             onChange={(e) => setIsExamPeriod(e.target.checked)}
-            className="rounded accent-emerald-500"
+            className="rounded accent-[#d99b26] cursor-pointer"
           />
-          <span>Exam Period (+5% Turnout)</span>
+          <span className="tabular-nums">Exam period (+5% turnout)</span>
         </label>
       </div>
 
-      {/* Primary KPI Cards Matching Prompt Spec */}
+      {/* Stat Strip */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        {/* Expected */}
-        <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-6 relative overflow-hidden">
-          <div className="flex items-center justify-between text-slate-400">
-            <span className="text-xs font-bold uppercase tracking-wider">Expected Attendance</span>
-            <span className="text-xs font-mono px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
-              ML Model
-            </span>
+        <div className="bg-[#191b1f] border border-[#ededed]/[0.08] rounded-xl p-5">
+          <div className="flex items-center justify-between text-xs">
+            <span className="text-[#a1a1a6]">Expected attendance</span>
+            <span className="font-mono text-[#7e8088]">Forecast</span>
           </div>
-          <div className="mt-4 flex items-baseline space-x-2">
-            <span className="text-4xl font-black text-white">
+          <div className="mt-3 flex items-baseline gap-2">
+            <span className="text-3xl font-medium text-[#ededed] tabular-nums">
               {prediction?.expected_attendance || 420}
             </span>
-            <span className="text-sm text-slate-400">meals</span>
+            <span className="text-xs text-[#7e8088]">meals</span>
           </div>
-          <p className="mt-2 text-xs text-slate-400">
-            Confidence Interval: {prediction?.confidence_interval?.lower || 406} – {prediction?.confidence_interval?.upper || 434} students
+          <p className="mt-2 text-xs text-[#7e8088] font-mono tabular-nums">
+            Range {prediction?.confidence_interval?.lower || 406}–
+            {prediction?.confidence_interval?.upper || 434} diners
           </p>
         </div>
 
-        {/* Previous Average */}
-        <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-6 relative overflow-hidden">
-          <div className="flex items-center justify-between text-slate-400">
-            <span className="text-xs font-bold uppercase tracking-wider">Previous Average</span>
-            <span className="text-xs font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-400">
-              7-Day Benchmark
-            </span>
+        <div className="bg-[#191b1f] border border-[#ededed]/[0.08] rounded-xl p-5">
+          <div className="flex items-center justify-between text-xs">
+            <span className="text-[#a1a1a6]">Previous average</span>
+            <span className="font-mono text-[#7e8088]">7d baseline</span>
           </div>
-          <div className="mt-4 flex items-baseline space-x-2">
-            <span className="text-4xl font-black text-slate-300">
+          <div className="mt-3 flex items-baseline gap-2">
+            <span className="text-3xl font-medium text-[#a1a1a6] tabular-nums">
               {prediction?.previous_average || 465}
             </span>
-            <span className="text-sm text-slate-400">meals</span>
+            <span className="text-xs text-[#7e8088]">meals</span>
           </div>
-          <p className="mt-2 text-xs text-slate-400">
-            Historic unoptimized kitchen preparation standard
-          </p>
+          <p className="mt-2 text-xs text-[#7e8088]">Unadjusted kitchen preparation count</p>
         </div>
 
-        {/* Recommended Preparation */}
-        <div className="bg-gradient-to-br from-emerald-950/70 to-slate-900 border border-emerald-500/30 rounded-2xl p-6 relative overflow-hidden shadow-xl shadow-emerald-950/30">
-          <div className="flex items-center justify-between text-emerald-300">
-            <span className="text-xs font-bold uppercase tracking-wider">Recommended Preparation</span>
-            <span className="text-xs font-mono px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
-              +2.5% Safety Buffer
-            </span>
+        <div className="bg-[#191b1f] border border-[#d99b26]/30 rounded-xl p-5">
+          <div className="flex items-center justify-between text-xs">
+            <span className="text-[#ededed] font-medium">Recommended prep</span>
+            <span className="font-mono text-[#e5a93c] tabular-nums">+2.5% buffer</span>
           </div>
-          <div className="mt-4 flex items-baseline space-x-2">
-            <span className="text-4xl font-black text-emerald-400">
+          <div className="mt-3 flex items-baseline gap-2">
+            <span className="text-3xl font-medium text-[#e5a93c] tabular-nums">
               {prediction?.recommended_preparation || 430}
             </span>
-            <span className="text-sm text-emerald-300/80">meals</span>
+            <span className="text-xs text-[#a1a1a6]">meals</span>
           </div>
-          <div className="mt-2 flex items-center space-x-1.5 text-xs text-emerald-300">
-            <Leaf className="w-3.5 h-3.5 text-emerald-400" />
-            <span>Saves ~{prediction?.estimated_waste_reduction_kg || 12.3} kg excess food & ₹2,275/meal</span>
-          </div>
+          <p className="mt-2 text-xs text-[#4cc38a] tabular-nums">
+            Saves ~{prediction?.estimated_waste_reduction_kg || 12.3} kg waste & ₹2,275/meal
+          </p>
         </div>
       </div>
 
-      {/* Visual Analytics & Student Leave Integration */}
+      {/* Main Chart + Leave Form */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {/* Attendance vs Preparation Chart */}
-        <div className="lg:col-span-2 bg-slate-900/90 border border-slate-800 rounded-2xl p-6">
-          <div className="flex items-center justify-between mb-4">
+        <div className="lg:col-span-2 bg-[#191b1f] border border-[#ededed]/[0.08] rounded-2xl p-6">
+          <div className="flex items-center justify-between mb-5">
             <div>
-              <h2 className="text-base font-bold text-white">Historical Attendance vs Recommended Prep</h2>
-              <p className="text-xs text-slate-400">21-Day trend showcasing food waste minimization</p>
+              <h2 className="text-base font-medium text-[#ededed]">
+                Attendance vs recommended prep
+              </h2>
+              <p className="text-xs text-[#7e8088] mt-0.5">21-day kitchen demand history</p>
             </div>
-            <span className="text-xs text-slate-400 font-mono">
-              Source: {prediction?.source || 'ML Engine'}
+            <span className="text-xs text-[#7e8088] font-mono">
+              {prediction?.source || 'Model'}
             </span>
           </div>
 
-          <div className="h-64 w-full">
-            <ResponsiveContainer width="100%" height="100%">
-              <AreaChart data={historyLogs}>
-                <defs>
-                  <linearGradient id="colorActual" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#10b981" stopOpacity={0.4}/>
-                    <stop offset="95%" stopColor="#10b981" stopOpacity={0}/>
-                  </linearGradient>
-                  <linearGradient id="colorPrep" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#6366f1" stopOpacity={0.3}/>
-                    <stop offset="95%" stopColor="#6366f1" stopOpacity={0}/>
-                  </linearGradient>
-                </defs>
-                <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
-                <XAxis dataKey="date" stroke="#64748b" tick={{ fontSize: 10 }} />
-                <YAxis stroke="#64748b" domain={[300, 500]} tick={{ fontSize: 10 }} />
-                <Tooltip 
-                  contentStyle={{ backgroundColor: '#0f172a', borderColor: '#334155', borderRadius: '8px', fontSize: '11px' }}
-                />
-                <Legend wrapperStyle={{ fontSize: '11px', paddingTop: '10px' }} />
-                <Area type="monotone" dataKey="actualTurnout" stroke="#10b981" fillOpacity={1} fill="url(#colorActual)" name="Actual Attendance" />
-                <Area type="monotone" dataKey="recommendedPrep" stroke="#6366f1" fillOpacity={1} fill="url(#colorPrep)" name="Optimized Prep" />
-              </AreaChart>
-            </ResponsiveContainer>
+          <div className="h-72 w-full">
+            {loading ? (
+              <div className="h-full flex items-center justify-center text-xs text-[#7e8088]">
+                Loading demand history
+              </div>
+            ) : (
+              <ResponsiveContainer width="100%" height="100%">
+                <AreaChart data={historyLogs}>
+                  <defs>
+                    <linearGradient id="colorPrep" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="5%" stopColor="#d99b26" stopOpacity={0.22} />
+                      <stop offset="95%" stopColor="#d99b26" stopOpacity={0} />
+                    </linearGradient>
+                    <linearGradient id="colorActual" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="5%" stopColor="#a1a1a6" stopOpacity={0.14} />
+                      <stop offset="95%" stopColor="#a1a1a6" stopOpacity={0} />
+                    </linearGradient>
+                  </defs>
+                  <CartesianGrid strokeDasharray="3 3" stroke="rgba(237,237,237,0.06)" />
+                  <XAxis
+                    dataKey="date"
+                    stroke="#7e8088"
+                    tick={{ fontSize: 11, fill: '#7e8088', fontFamily: 'IBM Plex Mono' }}
+                  />
+                  <YAxis
+                    stroke="#7e8088"
+                    domain={[300, 500]}
+                    tick={{ fontSize: 11, fill: '#7e8088', fontFamily: 'IBM Plex Mono' }}
+                  />
+                  <Tooltip
+                    contentStyle={{
+                      backgroundColor: '#191b1f',
+                      borderColor: 'rgba(237,237,237,0.12)',
+                      borderRadius: '8px',
+                      fontSize: '12px',
+                      color: '#ededed'
+                    }}
+                  />
+                  <Legend wrapperStyle={{ fontSize: '12px', paddingTop: '10px', color: '#a1a1a6' }} />
+                  <Area
+                    type="monotone"
+                    dataKey="actualTurnout"
+                    stroke="#a1a1a6"
+                    strokeWidth={1.5}
+                    fillOpacity={1}
+                    fill="url(#colorActual)"
+                    name="Actual attendance"
+                  />
+                  <Area
+                    type="monotone"
+                    dataKey="recommendedPrep"
+                    stroke="#d99b26"
+                    strokeWidth={2}
+                    fillOpacity={1}
+                    fill="url(#colorPrep)"
+                    name="Recommended prep"
+                  />
+                </AreaChart>
+              </ResponsiveContainer>
+            )}
           </div>
         </div>
 
-        {/* Student Leave Pass / Meal Opt-Out Portal */}
-        <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-6 flex flex-col justify-between">
+        <div className="bg-[#191b1f] border border-[#ededed]/[0.08] rounded-2xl p-6 flex flex-col justify-between">
           <div>
-            <h2 className="text-base font-bold text-white flex items-center space-x-2">
-              <Calendar className="w-4 h-4 text-emerald-400" />
-              <span>Meal Opt-Out / Leave Pass</span>
-            </h2>
-            <p className="text-xs text-slate-400 mt-1 mb-4">
-              Taking a weekend leave? Submit below to automatically deduct your headcount from the kitchen preparation order.
+            <h2 className="text-base font-medium text-[#ededed]">Meal opt-out & leave</h2>
+            <p className="text-xs text-[#7e8088] mt-1 mb-4">
+              Submit leave dates to deduct your meals from kitchen preparation.
             </p>
 
-            <form onSubmit={handleLeaveSubmit} className="space-y-3">
+            <form onSubmit={handleLeaveSubmit} className="space-y-3 text-xs">
               <div>
-                <label className="block text-xs font-semibold text-slate-300 mb-1">Start Date</label>
+                <label className="block text-[#a1a1a6] mb-1">Start date</label>
                 <input
                   type="date"
                   value={leaveStart}
                   onChange={(e) => setLeaveStart(e.target.value)}
-                  className="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-1.5 text-xs text-white"
+                  className="w-full bg-[#141518] border border-[#ededed]/[0.08] focus:border-[#d99b26] rounded-lg px-3 py-2 text-[#ededed] font-mono focus:outline-none"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-300 mb-1">End Date</label>
+                <label className="block text-[#a1a1a6] mb-1">End date</label>
                 <input
                   type="date"
                   value={leaveEnd}
                   onChange={(e) => setLeaveEnd(e.target.value)}
-                  className="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-1.5 text-xs text-white"
+                  className="w-full bg-[#141518] border border-[#ededed]/[0.08] focus:border-[#d99b26] rounded-lg px-3 py-2 text-[#ededed] font-mono focus:outline-none"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-300 mb-1">Reason</label>
+                <label className="block text-[#a1a1a6] mb-1">Reason</label>
                 <input
                   type="text"
                   value={leaveReason}
                   onChange={(e) => setLeaveReason(e.target.value)}
-                  placeholder="e.g. Visiting home, Hackathon trip"
-                  className="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-1.5 text-xs text-white"
+                  placeholder="Weekend visit, academic trip"
+                  className="w-full bg-[#141518] border border-[#ededed]/[0.08] focus:border-[#d99b26] rounded-lg px-3 py-2 text-[#ededed] placeholder-[#7e8088] focus:outline-none"
                 />
               </div>
 
-              <div className="p-3 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-[11px] text-emerald-300 flex items-center space-x-2">
-                <CheckCircle className="w-4 h-4 shrink-0 text-emerald-400" />
-                <span>Mess kitchen attendance syncs instantly upon approval.</span>
+              <div className="p-3 rounded-lg bg-[#141518] border border-[#ededed]/[0.08] text-xs text-[#a1a1a6] flex items-center gap-2">
+                <CheckCircle2 className="w-4 h-4 shrink-0 text-[#4cc38a]" strokeWidth={1.5} />
+                <span>Kitchen headcount updates on submission</span>
               </div>
 
               <button
                 type="submit"
                 disabled={leaveSubmitting}
-                className="w-full py-2 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs rounded-xl shadow-md transition-all"
+                className="w-full h-9 bg-[#ededed] hover:bg-white disabled:opacity-50 text-[#141518] font-medium text-xs rounded-lg transition-colors duration-150 cursor-pointer"
               >
-                {leaveSubmitting ? 'Syncing...' : 'Submit & Deduct Meals'}
+                {leaveSubmitting ? 'Submitting' : 'Submit leave notice'}
               </button>
             </form>
           </div>

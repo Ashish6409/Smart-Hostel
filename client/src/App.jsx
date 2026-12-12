@@ -13,19 +13,25 @@ import FeeManagementView from './components/FeeManagementView';
 import HostelAssistantWidget from './components/HostelAssistantWidget';
 import ProfileEditModal from './components/ProfileEditModal';
 import api from './services/api';
-import { 
-  Menu, 
-  X, 
-  Sparkles, 
-  Bell, 
-  LogOut, 
-  User, 
+import {
+  Menu,
+  LogOut,
   ChevronRight,
-  Shield,
-  Activity,
-  Layers,
-  Edit3
+  Building2,
+  Pencil
 } from 'lucide-react';
+
+const TAB_TITLES = {
+  'student-hub': 'Student hub',
+  'staff-hub': 'Work orders',
+  overview: 'Executive overview',
+  rooms: 'Room allocation',
+  maintenance: 'Predictive maintenance',
+  complaints: 'Complaints',
+  mess: 'Mess demand',
+  security: 'Gate security',
+  fees: 'Fee ledger'
+};
 
 export default function App() {
   const [currentUser, setCurrentUser] = useState(null);
@@ -42,7 +48,7 @@ export default function App() {
     if (role === 'STUDENT') return 'student-hub';
     if (role === 'SECURITY') return 'security';
     if (role === 'STAFF') return 'staff-hub';
-    return 'overview'; // ADMIN / WARDEN
+    return 'overview';
   };
 
   const initAuth = async () => {
@@ -76,7 +82,7 @@ export default function App() {
       setCurrentUser(res.data.user);
       setActiveTab(getDefaultTabForRole(res.data.user?.role));
     } catch (err) {
-      alert('Error switching demo role');
+      alert('Unable to switch demo role');
     }
   };
 
@@ -87,33 +93,23 @@ export default function App() {
 
   if (checkingAuth) {
     return (
-      <div className="min-h-screen bg-[#090d16] flex items-center justify-center text-slate-400">
-        <div className="flex flex-col items-center space-y-4">
-          <div className="relative">
-            <div className="w-12 h-12 rounded-2xl bg-indigo-600/20 border border-indigo-500/40 flex items-center justify-center animate-pulse">
-              <Sparkles className="w-6 h-6 text-indigo-400" />
-            </div>
-            <div className="absolute -inset-1 rounded-2xl bg-indigo-500/20 blur-md -z-10 animate-ping" />
+      <div className="min-h-screen bg-[#141518] flex items-center justify-center text-[#a1a1a6]">
+        <div className="flex flex-col items-center gap-3">
+          <div className="w-10 h-10 rounded-xl bg-[#191b1f] border border-[#ededed]/[0.08] flex items-center justify-center">
+            <Building2 className="w-5 h-5 text-[#e5a93c]" strokeWidth={1.5} />
           </div>
-          <span className="text-xs font-semibold text-slate-300 tracking-wider uppercase">Loading SmartHostel OS...</span>
+          <span className="text-xs font-medium text-[#a1a1a6]">Loading SmartHostel</span>
         </div>
       </div>
     );
   }
 
-  // Not logged in -> Show Clean, Modern Login/Registration
   if (!currentUser) {
     return <LoginView onLoginSuccess={handleLoginSuccess} />;
   }
 
   return (
-    <div className="min-h-screen bg-[#090d16] bg-mesh-pattern text-slate-100 flex flex-col md:flex-row antialiased relative overflow-x-hidden selection:bg-indigo-500 selection:text-white">
-      {/* Ambient background glow orbs */}
-      <div className="fixed -top-40 -left-40 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none -z-10" />
-      <div className="fixed top-1/3 -right-40 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl pointer-events-none -z-10" />
-      <div className="fixed -bottom-40 left-1/3 w-96 h-96 bg-sky-500/08 rounded-full blur-3xl pointer-events-none -z-10" />
-
-      {/* Role-Filtered Clean Sidebar */}
+    <div className="min-h-screen bg-[#141518] text-[#ededed] flex flex-col md:flex-row antialiased overflow-x-hidden">
       <Sidebar
         currentUser={currentUser}
         activeTab={activeTab}
@@ -128,48 +124,46 @@ export default function App() {
         onCloseMobile={() => setMobileSidebarOpen(false)}
       />
 
-      {/* Main Content Workspace */}
       <div className="flex-1 flex flex-col min-w-0 min-h-screen overflow-y-auto">
-        {/* Sleek Top Navigation Bar */}
-        <header className="h-16 border-b border-white/[0.06] bg-[#0c101c]/80 backdrop-blur-xl px-4 sm:px-8 flex items-center justify-between sticky top-0 z-30 shadow-sm">
-          {/* Left: Mobile Trigger & Breadcrumbs */}
-          <div className="flex items-center space-x-3">
+        <header className="h-14 border-b border-[#ededed]/[0.08] bg-[#0f1012] px-4 sm:px-8 flex items-center justify-between sticky top-0 z-30">
+          <div className="flex items-center gap-3">
             <button
               onClick={() => setMobileSidebarOpen(true)}
-              className="md:hidden p-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-400 hover:text-white"
+              className="md:hidden p-2 rounded-lg bg-[#191b1f] border border-[#ededed]/[0.08] text-[#a1a1a6] hover:text-[#ededed] transition-colors duration-150 cursor-pointer"
+              aria-label="Open navigation"
             >
-              <Menu className="w-5 h-5" />
+              <Menu className="w-4 h-4" strokeWidth={1.5} />
             </button>
 
-            <div className="flex items-center space-x-2 text-xs">
-              <span className="font-semibold text-slate-400 hover:text-slate-300">SmartHostel</span>
-              <ChevronRight className="w-3.5 h-3.5 text-slate-600" />
-              <span className="font-bold text-white capitalize bg-white/[0.04] px-2.5 py-1 rounded-lg border border-white/[0.06]">
-                {activeTab.replace('-', ' ')}
+            <div className="flex items-center gap-2 text-sm">
+              <span className="text-[#7e8088]">SmartHostel</span>
+              <ChevronRight className="w-3.5 h-3.5 text-[#7e8088]" strokeWidth={1.5} />
+              <span className="font-medium text-[#ededed]">
+                {TAB_TITLES[activeTab] || activeTab}
               </span>
             </div>
           </div>
 
-          {/* Right: Quick Role Switcher & User Profile Pill */}
-          <div className="flex items-center space-x-3">
-            {/* Quick Demo Switcher Pills */}
-            <div className="hidden lg:flex items-center bg-slate-950/70 p-1 rounded-xl border border-white/[0.06] space-x-1 text-[11px]">
-              <span className="text-[10px] font-bold text-slate-500 uppercase px-2">Role:</span>
+          <div className="flex items-center gap-4">
+            <div className="hidden lg:flex items-center bg-[#141518] p-1 rounded-lg border border-[#ededed]/[0.08] gap-1 text-xs">
+              <span className="text-[#7e8088] px-2">Role</span>
               {[
-                { id: 'STUDENT', label: '🎓 Student', role: 'STUDENT' },
-                { id: 'WARDEN', label: '🏛️ Warden', role: 'WARDEN' },
-                { id: 'STAFF', label: '🔧 Tech', role: 'STAFF' },
-                { id: 'SECURITY', label: '🛡️ Guard', role: 'SECURITY' }
+                { id: 'STUDENT', label: 'Student', role: 'STUDENT' },
+                { id: 'WARDEN', label: 'Warden', role: 'WARDEN' },
+                { id: 'STAFF', label: 'Technician', role: 'STAFF' },
+                { id: 'SECURITY', label: 'Guard', role: 'SECURITY' }
               ].map((r) => {
-                const isCurrent = currentUser?.role === r.role || (r.role === 'WARDEN' && currentUser?.role === 'ADMIN');
+                const isCurrent =
+                  currentUser?.role === r.role ||
+                  (r.role === 'WARDEN' && currentUser?.role === 'ADMIN');
                 return (
                   <button
                     key={r.id}
                     onClick={() => handleSwitchRole(r.role)}
-                    className={`px-2.5 py-1 rounded-lg font-semibold transition-all ${
+                    className={`px-2.5 py-1 rounded-md font-medium transition-colors duration-150 cursor-pointer ${
                       isCurrent
-                        ? 'bg-indigo-600 text-white shadow-sm shadow-indigo-600/30'
-                        : 'text-slate-400 hover:text-slate-200 hover:bg-slate-900'
+                        ? 'bg-[#22252a] text-[#ededed] shadow-[inset_0_1px_0_rgba(255,255,255,0.1)]'
+                        : 'text-[#7e8088] hover:text-[#ededed]'
                     }`}
                   >
                     {r.label}
@@ -178,30 +172,31 @@ export default function App() {
               })}
             </div>
 
-            {/* Live Operational Status Badge */}
-            <div className="hidden sm:inline-flex items-center px-3 py-1 rounded-full text-[11px] font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 shadow-sm">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 mr-2 animate-pulse" />
-              <span>System Operational</span>
+            <div className="hidden sm:inline-flex items-center gap-2 text-xs font-mono text-[#7e8088]">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#4cc38a]" />
+              <span>Online</span>
             </div>
 
-            {/* User Greeting & Clickable Edit Profile Pill */}
-            <div className="flex items-center space-x-2 pl-2 border-l border-white/[0.06]">
+            <div className="flex items-center gap-2 pl-3 border-l border-[#ededed]/[0.08]">
               <button
                 onClick={() => setProfileModalOpen(true)}
-                title="Click to view & edit profile"
-                className="flex items-center space-x-2 p-1.5 rounded-xl hover:bg-white/[0.05] transition-all text-left group cursor-pointer"
+                title="Edit profile"
+                className="flex items-center gap-2.5 px-2 py-1 rounded-lg hover:bg-[#191b1f] transition-colors duration-150 text-left group cursor-pointer"
               >
-                <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-indigo-600 to-purple-600 flex items-center justify-center font-bold text-xs text-white shadow-md shadow-indigo-600/20 group-hover:scale-105 transition-transform">
+                <div className="w-7 h-7 rounded-md bg-[#22252a] border border-[#ededed]/[0.08] flex items-center justify-center font-medium text-xs text-[#ededed]">
                   {currentUser?.name ? currentUser.name.charAt(0).toUpperCase() : 'U'}
                 </div>
-                <div className="hidden sm:block text-left text-xs">
-                  <div className="flex items-center space-x-1">
-                    <p className="font-bold text-slate-200 leading-tight truncate max-w-[120px] group-hover:text-indigo-300 transition-colors">
+                <div className="hidden sm:block text-left">
+                  <div className="flex items-center gap-1.5">
+                    <p className="text-xs font-medium text-[#ededed] leading-tight truncate max-w-32">
                       {currentUser?.name}
                     </p>
-                    <Edit3 className="w-3 h-3 text-slate-500 group-hover:text-indigo-400" />
+                    <Pencil
+                      className="w-3 h-3 text-[#7e8088] group-hover:text-[#a1a1a6] transition-colors duration-150"
+                      strokeWidth={1.5}
+                    />
                   </div>
-                  <p className="text-[10px] text-slate-500 font-mono leading-tight">
+                  <p className="text-xs text-[#7e8088] font-mono tabular-nums leading-tight">
                     {currentUser?.roomNumber ? `Room ${currentUser.roomNumber}` : currentUser?.role}
                   </p>
                 </div>
@@ -209,63 +204,49 @@ export default function App() {
 
               <button
                 onClick={handleLogout}
-                title="Log Out"
-                className="p-1.5 rounded-lg hover:bg-rose-500/20 text-slate-400 hover:text-rose-300 transition-colors ml-1 cursor-pointer"
+                title="Sign out"
+                aria-label="Sign out"
+                className="p-2 rounded-lg text-[#7e8088] hover:text-[#ededed] hover:bg-[#191b1f] transition-colors duration-150 cursor-pointer"
               >
-                <LogOut className="w-4 h-4" />
+                <LogOut className="w-4 h-4" strokeWidth={1.5} />
               </button>
             </div>
           </div>
         </header>
 
-        {/* Dynamic Screen View Container */}
-        <main className="flex-1 p-4 sm:p-8 max-w-7xl w-full mx-auto animate-fadeIn">
+        <main className="flex-1 p-6 sm:p-8 max-w-[1440px] w-full mx-auto animate-enter">
           {activeTab === 'student-hub' && (
-            <StudentHub 
-              currentUser={currentUser} 
-              onNavigate={setActiveTab} 
+            <StudentHub
+              currentUser={currentUser}
+              onNavigate={setActiveTab}
               onOpenProfile={() => setProfileModalOpen(true)}
             />
           )}
 
-          {activeTab === 'staff-hub' && (
-            <StaffHub currentUser={currentUser} />
-          )}
+          {activeTab === 'staff-hub' && <StaffHub currentUser={currentUser} />}
 
-          {activeTab === 'overview' && (
-            <OverviewView setActiveTab={setActiveTab} />
-          )}
+          {activeTab === 'overview' && <OverviewView setActiveTab={setActiveTab} />}
 
           {activeTab === 'rooms' && (
             <RoomAllocationView currentUser={currentUser} onSwitchRole={handleSwitchRole} />
           )}
 
-          {activeTab === 'complaints' && (
-            <ComplaintView currentUser={currentUser} />
-          )}
+          {activeTab === 'complaints' && <ComplaintView currentUser={currentUser} />}
 
-          {activeTab === 'mess' && (
-            <MessDemandView currentUser={currentUser} />
-          )}
+          {activeTab === 'mess' && <MessDemandView currentUser={currentUser} />}
 
           {activeTab === 'maintenance' && (
             <PredictiveMaintenanceView currentUser={currentUser} />
           )}
 
-          {activeTab === 'security' && (
-            <SecurityView currentUser={currentUser} />
-          )}
+          {activeTab === 'security' && <SecurityView currentUser={currentUser} />}
 
-          {activeTab === 'fees' && (
-            <FeeManagementView currentUser={currentUser} />
-          )}
+          {activeTab === 'fees' && <FeeManagementView currentUser={currentUser} />}
         </main>
       </div>
 
-      {/* Floating AI Hostel Assistant Widget */}
       <HostelAssistantWidget currentUser={currentUser} />
 
-      {/* Profile Edit Modal */}
       <ProfileEditModal
         currentUser={currentUser}
         isOpen={profileModalOpen}

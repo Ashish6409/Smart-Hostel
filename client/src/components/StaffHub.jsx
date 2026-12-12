@@ -1,13 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { 
-  Wrench, 
-  CheckCircle2, 
-  Clock, 
-  AlertTriangle, 
-  User, 
-  Building,
-  Check
-} from 'lucide-react';
+import { Wrench, CheckCircle2, Check } from 'lucide-react';
 import api from '../services/api';
 
 export default function StaffHub({ currentUser }) {
@@ -38,7 +30,6 @@ export default function StaffHub({ currentUser }) {
         status: 'RESOLVED',
         resolutionNotes: note
       });
-      alert('Ticket marked as Resolved!');
       fetchAssigned();
     } catch (err) {
       alert('Failed to update ticket');
@@ -47,88 +38,91 @@ export default function StaffHub({ currentUser }) {
 
   return (
     <div className="space-y-6 max-w-4xl mx-auto">
-      {/* Banner */}
-      <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6">
-        <div className="flex items-center space-x-3">
-          <div className="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400">
-            <Wrench className="w-6 h-6" />
-          </div>
-          <div>
-            <h1 className="text-xl font-bold text-white">Technician Work Orders & Assignments</h1>
-            <p className="text-xs text-slate-400">
-              Logged in as: <strong className="text-white">{currentUser?.name}</strong> • HVAC & Electrical Maintenance Staff
-            </p>
-          </div>
+      <div className="bg-[#191b1f] border border-[#ededed]/[0.08] rounded-2xl p-6 flex items-center gap-4">
+        <div className="w-10 h-10 rounded-lg bg-[#22252a] border border-[#ededed]/[0.08] flex items-center justify-center text-[#e5a93c] shrink-0">
+          <Wrench className="w-4 h-4" strokeWidth={1.5} />
+        </div>
+        <div>
+          <h1 className="text-xl font-medium text-[#ededed] tracking-tight">Work orders</h1>
+          <p className="text-xs text-[#a1a1a6] mt-0.5">
+            {currentUser?.name} · HVAC & electrical maintenance
+          </p>
         </div>
       </div>
 
-      {/* Tickets List */}
-      <div className="space-y-4">
+      <div className="space-y-3">
         <div className="flex items-center justify-between">
-          <h2 className="text-base font-bold text-white">Assigned Tickets ({complaints.length})</h2>
-          <span className="text-xs text-slate-400 font-mono">Auto-routed by AI Engine</span>
+          <h2 className="text-sm font-medium text-[#ededed]">Assigned tickets</h2>
+          <span className="text-xs text-[#7e8088] font-mono tabular-nums">
+            {complaints.length} open
+          </span>
         </div>
 
         {loading ? (
-          <div className="py-12 text-center text-slate-400 text-xs">Loading work orders...</div>
+          <div className="py-12 text-center text-[#7e8088] text-xs">Loading work orders</div>
         ) : complaints.length === 0 ? (
-          <div className="p-8 text-center bg-slate-900 border border-slate-800 rounded-xl text-emerald-400 text-xs flex items-center justify-center space-x-2">
-            <CheckCircle2 className="w-4 h-4" />
-            <span>No pending work orders! All assigned tickets are resolved.</span>
+          <div className="p-8 text-center bg-[#191b1f] border border-[#ededed]/[0.08] rounded-xl text-[#4cc38a] text-xs flex items-center justify-center gap-2">
+            <CheckCircle2 className="w-4 h-4" strokeWidth={1.5} />
+            <span>No pending work orders. All assigned tickets are resolved.</span>
           </div>
         ) : (
-          <div className="space-y-4">
+          <div className="space-y-3">
             {complaints.map((c) => (
               <div
                 key={c.id}
-                className="p-5 bg-slate-900 border border-slate-800 rounded-2xl hover:border-slate-700 transition-all space-y-3"
+                className="p-5 bg-[#191b1f] border border-[#ededed]/[0.08] rounded-xl space-y-3"
               >
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                  <div className="flex items-center space-x-2">
-                    <span className="font-mono text-xs font-bold text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/20">
+                  <div className="flex flex-wrap items-center gap-2 text-xs">
+                    <span className="font-mono text-[#e5a93c] bg-[#e5a93c]/10 px-2 py-0.5 rounded border border-[#e5a93c]/25">
                       {c.ticketNumber}
                     </span>
-                    <span className="text-xs font-bold px-2 py-0.5 rounded bg-rose-500/20 text-rose-300">
+                    <span className="font-mono px-2 py-0.5 rounded bg-[#e5484d]/10 text-[#e5484d] border border-[#e5484d]/25">
                       {c.priority}
                     </span>
-                    <span className="text-xs px-2 py-0.5 rounded bg-slate-800 text-slate-300">
+                    <span className="px-2 py-0.5 rounded bg-[#22252a] text-[#a1a1a6] border border-[#ededed]/[0.08]">
                       {c.category}
                     </span>
-                    <span className="text-xs px-2 py-0.5 rounded bg-indigo-500/10 text-indigo-300 font-bold border border-indigo-500/20">
+                    <span className="font-mono px-2 py-0.5 rounded bg-[#22252a] text-[#ededed] border border-[#ededed]/[0.08]">
                       Room {c.roomNumber}
                     </span>
                   </div>
 
-                  <span className={`text-xs font-bold px-2.5 py-0.5 rounded-full ${
-                    c.status === 'RESOLVED' ? 'bg-emerald-500/20 text-emerald-300' : 'bg-amber-500/20 text-amber-300'
-                  }`}>
+                  <span
+                    className={`text-xs font-mono px-2 py-0.5 rounded border ${
+                      c.status === 'RESOLVED'
+                        ? 'bg-[#4cc38a]/10 text-[#4cc38a] border-[#4cc38a]/25'
+                        : 'bg-[#e5a93c]/10 text-[#e5a93c] border-[#e5a93c]/25'
+                    }`}
+                  >
                     {c.status}
                   </span>
                 </div>
 
-                <p className="text-sm font-semibold text-slate-200">
-                  {c.rawText}
-                </p>
+                <p className="text-sm text-[#ededed]">{c.rawText}</p>
 
-                <p className="text-xs text-slate-400">
-                  Reported by: <span className="text-slate-200 font-medium">{c.user?.name}</span> ({c.user?.email})
+                <p className="text-xs text-[#7e8088]">
+                  Reported by <span className="text-[#a1a1a6]">{c.user?.name}</span> ·{' '}
+                  <span className="font-mono">{c.user?.email}</span>
                 </p>
 
                 {c.status !== 'RESOLVED' && (
-                  <div className="pt-3 border-t border-slate-800/80 flex flex-col sm:flex-row gap-2">
+                  <div className="pt-3 border-t border-[#ededed]/[0.08] flex flex-col sm:flex-row gap-2">
                     <input
                       type="text"
-                      placeholder="Add brief repair notes (e.g. replaced capacitor, cleaned filter)..."
+                      placeholder="Repair notes (e.g. replaced capacitor)"
                       value={resolutionNotes[c.id] || ''}
-                      onChange={(e) => setResolutionNotes({ ...resolutionNotes, [c.id]: e.target.value })}
-                      className="flex-1 bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white"
+                      onChange={(e) =>
+                        setResolutionNotes({ ...resolutionNotes, [c.id]: e.target.value })
+                      }
+                      className="flex-1 bg-[#141518] border border-[#ededed]/[0.08] focus:border-[#d99b26] rounded-lg px-3 py-2 text-xs text-[#ededed] placeholder-[#7e8088] focus:outline-none transition-colors duration-150"
                     />
                     <button
                       onClick={() => handleResolve(c.id)}
-                      className="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs rounded-xl shadow-md transition-all flex items-center justify-center space-x-1.5 shrink-0"
+                      className="h-9 px-4 bg-[#ededed] hover:bg-white text-[#141518] font-medium text-xs rounded-lg transition-colors duration-150 flex items-center justify-center gap-1.5 shrink-0 cursor-pointer"
                     >
-                      <Check className="w-4 h-4" />
-                      <span>Mark Resolved</span>
+                      <Check className="w-4 h-4" strokeWidth={1.5} />
+                      <span>Mark resolved</span>
                     </button>
                   </div>
                 )}

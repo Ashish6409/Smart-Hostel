@@ -1,7 +1,8 @@
-import React, { StrictMode, Component } from 'react'
-import { createRoot } from 'react-dom/client'
-import './index.css'
-import App from './App.jsx'
+import React, { StrictMode, Component } from 'react';
+import { createRoot } from 'react-dom/client';
+import { AlertTriangle } from 'lucide-react';
+import './index.css';
+import App from './App.jsx';
 
 class ErrorBoundary extends Component {
   constructor(props) {
@@ -14,7 +15,7 @@ class ErrorBoundary extends Component {
   }
 
   componentDidCatch(error, errorInfo) {
-    console.error("SmartHostel Frontend Runtime Error:", error, errorInfo);
+    console.error('SmartHostel Frontend Runtime Error:', error, errorInfo);
   }
 
   handleReset = () => {
@@ -25,30 +26,30 @@ class ErrorBoundary extends Component {
   render() {
     if (this.state.hasError) {
       return (
-        <div className="min-h-screen bg-[#090d16] flex items-center justify-center p-6 text-slate-100 font-sans">
-          <div className="max-w-md w-full bg-[#111726] border border-red-500/30 rounded-3xl p-6 shadow-2xl text-center space-y-4">
-            <div className="w-12 h-12 rounded-2xl bg-red-500/10 border border-red-500/20 text-red-400 mx-auto flex items-center justify-center font-bold text-xl">
-              ⚠️
+        <div className="min-h-screen bg-[#141518] flex items-center justify-center p-6 text-[#ededed]">
+          <div className="max-w-md w-full bg-[#191b1f] border border-[#ededed]/[0.08] rounded-2xl p-6 text-center space-y-4">
+            <div className="w-10 h-10 rounded-lg bg-[#e5484d]/10 border border-[#e5484d]/25 text-[#e5484d] mx-auto flex items-center justify-center">
+              <AlertTriangle className="w-5 h-5" strokeWidth={1.5} />
             </div>
-            <h2 className="text-lg font-bold text-white">Something went wrong</h2>
-            <p className="text-xs text-slate-400">
-              An unexpected display error occurred while rendering the page.
+            <h2 className="text-lg font-medium text-[#ededed]">Display error</h2>
+            <p className="text-sm text-[#a1a1a6]">
+              An unexpected error occurred while rendering this screen.
             </p>
-            <div className="p-3 bg-slate-950/80 rounded-xl text-left border border-white/[0.06] overflow-x-auto text-[11px] font-mono text-rose-300">
+            <div className="p-3 bg-[#141518] rounded-lg text-left border border-[#ededed]/[0.08] overflow-x-auto text-xs font-mono text-[#e5484d]">
               {this.state.error?.message || String(this.state.error)}
             </div>
-            <div className="flex items-center justify-center space-x-3 pt-2">
+            <div className="flex items-center justify-center gap-3 pt-2">
               <button
                 onClick={() => window.location.reload()}
-                className="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold rounded-xl transition-all cursor-pointer"
+                className="px-4 py-2 bg-[#22252a] hover:bg-[#2a2e35] border border-[#ededed]/[0.08] text-[#ededed] text-xs font-medium rounded-lg transition-colors duration-150 cursor-pointer"
               >
-                Reload Page
+                Reload page
               </button>
               <button
                 onClick={this.handleReset}
-                className="px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold rounded-xl shadow-lg shadow-indigo-600/30 transition-all cursor-pointer"
+                className="px-4 py-2 bg-[#ededed] hover:bg-white text-[#141518] text-xs font-medium rounded-lg transition-colors duration-150 cursor-pointer"
               >
-                Reset Session
+                Reset session
               </button>
             </div>
           </div>
@@ -64,5 +65,5 @@ createRoot(document.getElementById('root')).render(
     <ErrorBoundary>
       <App />
     </ErrorBoundary>
-  </StrictMode>,
-)
+  </StrictMode>
+);

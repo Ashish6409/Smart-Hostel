@@ -2,87 +2,89 @@
 
 @layer base {
   :root {
-    --bg-main: #090d16;
-    --card-surface: rgba(18, 24, 38, 0.75);
-    --border-subtle: rgba(255, 255, 255, 0.08);
+    --bg-deepest: #0f1012;
+    --bg-page: #141518;
+    --bg-card: #191b1f;
+    --bg-raised: #22252a;
+    --hairline: rgba(237, 237, 237, 0.08);
+    --hairline-strong: rgba(237, 237, 237, 0.14);
+    --text-primary: #ededed;
+    --text-secondary: #a1a1a6;
+    --text-muted: #7e8088;
+    --accent: #d99b26;
+    --accent-text: #e5a93c;
+    --positive: #4cc38a;
+    --negative: #e5484d;
+    --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   body {
-    background-color: #090d16;
-    color: #f1f5f9;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+    font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     min-height: 100vh;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    selection-background-color: #6366f1;
-    selection-color: #ffffff;
+  }
+
+  ::selection {
+    background-color: rgba(217, 155, 38, 0.28);
+    color: #ededed;
+  }
+
+  code,
+  pre,
+  .font-mono {
+    font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   }
 }
 
-/* Ambient Radial Mesh Background */
-.bg-mesh-pattern {
-  background-image: 
-    radial-gradient(at 10% 10%, rgba(99, 102, 241, 0.12) 0px, transparent 50%),
-    radial-gradient(at 90% 20%, rgba(168, 85, 247, 0.08) 0px, transparent 50%),
-    radial-gradient(at 50% 80%, rgba(14, 165, 233, 0.08) 0px, transparent 50%);
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
 }
 
-/* Premium Glass Card */
-.glass-panel {
-  background: rgba(18, 24, 38, 0.75);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.07);
-  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+/* Raised surface card with quiet hairline */
+.surface-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--hairline);
 }
 
-.glass-panel:hover {
-  border-color: rgba(99, 102, 241, 0.25);
+.surface-raised {
+  background-color: var(--bg-raised);
+  border: 1px solid var(--hairline);
 }
 
-/* Smooth Interactive Card Lift */
-.card-hover {
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.card-hover:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 15px 35px -10px rgba(99, 102, 241, 0.15);
-}
-
-/* Custom Scrollbar */
+/* Quiet custom scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: rgba(9, 13, 22, 0.8);
+  background: var(--bg-deepest);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(71, 85, 105, 0.4);
-  border-radius: 9999px;
+  background: rgba(237, 237, 237, 0.14);
+  border-radius: 3px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(99, 102, 241, 0.7);
+  background: rgba(237, 237, 237, 0.24);
 }
 
-/* Keyframe Animations */
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(6px); }
-  to { opacity: 1; transform: translateY(0); }
+/* Restrained entrance animation */
+@keyframes enterFade {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-@keyframes scaleUp {
-  from { opacity: 0; transform: scale(0.96); }
-  to { opacity: 1; transform: scale(1); }
-}
-
-.animate-fadeIn {
-  animation: fadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-.animate-scaleUp {
-  animation: scaleUp 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+.animate-enter {
+  animation: enterFade 320ms var(--ease-standard) forwards;
 }
