@@ -192,12 +192,12 @@ export default function LoginView({ onLoginSuccess }) {
   };
 
   return (
-    <div className="min-h-screen w-full bg-white text-[#111827] grid grid-cols-1 lg:grid-cols-12">
+    <div className="min-h-screen w-full bg-white text-[#111827] grid grid-cols-1 lg:grid-cols-12 overflow-x-hidden">
       {/* LEFT COLUMN: AUTHENTICATION PANEL */}
-      <div className="lg:col-span-5 bg-white flex flex-col justify-between p-6 sm:p-10 xl:px-14 min-h-screen">
+      <div className="lg:col-span-5 bg-white flex flex-col justify-between p-5 sm:p-10 xl:px-14 lg:min-h-screen">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-[#eff6ff] border border-[#1d4ed8]/15 flex items-center justify-center">
+            <div className="w-8 h-8 rounded-lg bg-[#eff6ff] border border-[#1d4ed8]/15 flex items-center justify-center shrink-0">
               <KeyRound className="w-4 h-4 text-[#1d4ed8]" strokeWidth={1.5} />
             </div>
             <span className="text-base font-semibold tracking-tight text-[#111827]">
@@ -207,7 +207,7 @@ export default function LoginView({ onLoginSuccess }) {
           <span className="text-xs font-mono text-[#6b7280]">Spring 2026</span>
         </div>
 
-        <div className="w-full max-w-md mx-auto my-auto py-8 space-y-6">
+        <div className="w-full max-w-md mx-auto my-auto py-6 sm:py-8 space-y-5 sm:space-y-6">
           <div>
             <h1 className="text-2xl sm:text-[28px] font-semibold text-[#111827] tracking-tight leading-tight">
               {mode === 'login' ? 'Sign in to campus portal' : 'Register student account'}
@@ -273,7 +273,7 @@ export default function LoginView({ onLoginSuccess }) {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="rahul.sharma@hostel.edu"
-                    className="flex-1 bg-transparent px-3.5 py-2.5 text-sm text-[#111827] placeholder-[#9ca3af] focus:outline-none"
+                    className="flex-1 min-w-0 bg-transparent px-3.5 py-2.5 text-base sm:text-sm text-[#111827] placeholder-[#9ca3af] focus:outline-none"
                   />
                 </div>
               </div>
@@ -292,12 +292,12 @@ export default function LoginView({ onLoginSuccess }) {
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="Password"
-                    className="flex-1 bg-transparent px-3.5 py-2.5 text-sm text-[#111827] placeholder-[#9ca3af] focus:outline-none font-mono"
+                    className="flex-1 min-w-0 bg-transparent px-3.5 py-2.5 text-base sm:text-sm text-[#111827] placeholder-[#9ca3af] focus:outline-none font-mono"
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    className="px-3.5 h-11 flex items-center justify-center text-[#6b7280] hover:text-[#111827] transition-colors duration-150 cursor-pointer"
+                    className="px-3.5 h-11 flex items-center justify-center text-[#6b7280] hover:text-[#111827] transition-colors duration-150 cursor-pointer shrink-0"
                     aria-label={showPassword ? 'Hide password' : 'Show password'}
                   >
                     {showPassword ? (
@@ -309,7 +309,7 @@ export default function LoginView({ onLoginSuccess }) {
                 </div>
               </div>
 
-              <div className="flex items-center justify-between text-xs pt-0.5">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs pt-0.5">
                 <label className="flex items-center gap-2 text-[#4b5563] cursor-pointer">
                   <input
                     type="checkbox"
@@ -343,17 +343,21 @@ export default function LoginView({ onLoginSuccess }) {
                         key={acc.email}
                         type="button"
                         onClick={() => handleQuickLogin(acc.email)}
-                        className="p-3 rounded-xl bg-[#f8fafc] hover:bg-[#eff6ff] border border-[#e5e7eb] hover:border-[#1d4ed8]/30 text-left transition-colors duration-150 group cursor-pointer"
+                        className="p-3 rounded-xl bg-[#f8fafc] hover:bg-[#eff6ff] border border-[#e5e7eb] hover:border-[#1d4ed8]/30 text-left transition-colors duration-150 group cursor-pointer min-w-0"
                       >
-                        <div className="flex items-center justify-between gap-2">
-                          <div className="flex items-center gap-2">
+                        <div className="flex items-center justify-between gap-1.5 min-w-0">
+                          <div className="flex items-center gap-1.5 min-w-0">
                             <Icon
                               className="w-3.5 h-3.5 text-[#6b7280] group-hover:text-[#1d4ed8] shrink-0 transition-colors duration-150"
                               strokeWidth={1.5}
                             />
-                            <span className="font-medium text-xs text-[#111827]">{acc.role}</span>
+                            <span className="font-medium text-xs text-[#111827] truncate">
+                              {acc.role}
+                            </span>
                           </div>
-                          <span className="text-xs font-mono text-[#6b7280]">{acc.meta}</span>
+                          <span className="hidden sm:inline text-xs font-mono text-[#6b7280] shrink-0">
+                            {acc.meta}
+                          </span>
                         </div>
                         <p className="text-xs text-[#6b7280] truncate mt-1">{acc.name}</p>
                       </button>
@@ -364,7 +368,7 @@ export default function LoginView({ onLoginSuccess }) {
             </form>
           ) : (
             <form onSubmit={handleRegisterSubmit} className="space-y-3.5">
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className="block text-xs font-medium text-[#374151] mb-1">
                     Full name
@@ -375,7 +379,7 @@ export default function LoginView({ onLoginSuccess }) {
                     value={regName}
                     onChange={(e) => setRegName(e.target.value)}
                     placeholder="Vikram Singh"
-                    className="w-full bg-white border border-[#d1d5db] focus:border-[#1d4ed8] rounded-lg px-3 py-2 text-sm text-[#111827] placeholder-[#9ca3af] focus:outline-none transition-colors duration-150"
+                    className="w-full bg-white border border-[#d1d5db] focus:border-[#1d4ed8] rounded-lg px-3 py-2 text-base sm:text-sm text-[#111827] placeholder-[#9ca3af] focus:outline-none transition-colors duration-150"
                   />
                 </div>
                 <div>
@@ -387,7 +391,7 @@ export default function LoginView({ onLoginSuccess }) {
                     value={regRoll}
                     onChange={(e) => setRegRoll(e.target.value)}
                     placeholder="CS24B099"
-                    className="w-full bg-white border border-[#d1d5db] focus:border-[#1d4ed8] rounded-lg px-3 py-2 text-sm text-[#111827] font-mono placeholder-[#9ca3af] focus:outline-none transition-colors duration-150"
+                    className="w-full bg-white border border-[#d1d5db] focus:border-[#1d4ed8] rounded-lg px-3 py-2 text-base sm:text-sm text-[#111827] font-mono placeholder-[#9ca3af] focus:outline-none transition-colors duration-150"
                   />
                 </div>
               </div>
@@ -403,7 +407,7 @@ export default function LoginView({ onLoginSuccess }) {
                     value={regEmail}
                     onChange={(e) => setRegEmail(e.target.value)}
                     placeholder="vikram@hostel.edu"
-                    className="w-full bg-white border border-[#d1d5db] focus:border-[#1d4ed8] rounded-lg px-3 py-2 text-sm text-[#111827] placeholder-[#9ca3af] focus:outline-none transition-colors duration-150"
+                    className="w-full bg-white border border-[#d1d5db] focus:border-[#1d4ed8] rounded-lg px-3 py-2 text-base sm:text-sm text-[#111827] placeholder-[#9ca3af] focus:outline-none transition-colors duration-150"
                   />
                 </div>
 
@@ -415,7 +419,7 @@ export default function LoginView({ onLoginSuccess }) {
                     type="password"
                     value={regPassword}
                     onChange={(e) => setRegPassword(e.target.value)}
-                    className="w-full bg-white border border-[#d1d5db] focus:border-[#1d4ed8] rounded-lg px-3 py-2 text-sm text-[#111827] font-mono focus:outline-none transition-colors duration-150"
+                    className="w-full bg-white border border-[#d1d5db] focus:border-[#1d4ed8] rounded-lg px-3 py-2 text-base sm:text-sm text-[#111827] font-mono focus:outline-none transition-colors duration-150"
                     placeholder="hostel123"
                   />
                 </div>
@@ -427,7 +431,7 @@ export default function LoginView({ onLoginSuccess }) {
                   <span>Roommate preferences</span>
                 </div>
 
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
                     <label className="block text-xs text-[#6b7280] mb-1">Study schedule</label>
                     <select
@@ -435,7 +439,7 @@ export default function LoginView({ onLoginSuccess }) {
                       onChange={(e) =>
                         setRegPreferences({ ...regPreferences, studySchedule: e.target.value })
                       }
-                      className="w-full bg-white border border-[#d1d5db] rounded-lg px-2.5 py-2 text-xs text-[#111827] focus:outline-none focus:border-[#1d4ed8]"
+                      className="w-full bg-white border border-[#d1d5db] rounded-lg px-2.5 py-2 text-base sm:text-xs text-[#111827] focus:outline-none focus:border-[#1d4ed8]"
                     >
                       <option value="NIGHT_OWL">Night Owl</option>
                       <option value="EARLY_BIRD">Early Bird</option>
@@ -450,7 +454,7 @@ export default function LoginView({ onLoginSuccess }) {
                       onChange={(e) =>
                         setRegPreferences({ ...regPreferences, sleepTime: e.target.value })
                       }
-                      className="w-full bg-white border border-[#d1d5db] rounded-lg px-2.5 py-2 text-xs text-[#111827] font-mono focus:outline-none focus:border-[#1d4ed8]"
+                      className="w-full bg-white border border-[#d1d5db] rounded-lg px-2.5 py-2 text-base sm:text-xs text-[#111827] font-mono focus:outline-none focus:border-[#1d4ed8]"
                     >
                       <option value="22:00">10:00 PM</option>
                       <option value="23:30">11:30 PM</option>
@@ -514,10 +518,10 @@ export default function LoginView({ onLoginSuccess }) {
       </div>
 
       {/* RIGHT COLUMN: CAMPUS ARCHITECTURAL SHOWCASE & FEATURES */}
-      <div className="hidden lg:flex lg:col-span-7 bg-[#edf3fa] border-l border-[#111827]/[0.06] p-10 xl:p-14 flex-col justify-between min-h-screen">
+      <div className="flex lg:col-span-7 bg-[#edf3fa] border-t lg:border-t-0 lg:border-l border-[#111827]/[0.06] p-6 sm:p-10 xl:p-14 flex-col justify-between gap-6 lg:min-h-screen">
         {/* Top Copy */}
         <div>
-          <h2 className="text-xl font-semibold text-[#111827] tracking-tight">
+          <h2 className="text-lg sm:text-xl font-semibold text-[#111827] tracking-tight">
             One platform for campus residence life
           </h2>
           <p className="text-sm text-[#4b5563] mt-1 max-w-xl">
@@ -527,7 +531,7 @@ export default function LoginView({ onLoginSuccess }) {
         </div>
 
         {/* Center Architectural Campus Visual */}
-        <div className="my-auto py-4 flex items-center justify-center">
+        <div className="my-auto py-2 sm:py-4 flex items-center justify-center">
           <img
             src={campusShowcase}
             alt="Modern university residential hostel building surrounding a sunlit landscaped courtyard quad"
@@ -541,7 +545,7 @@ export default function LoginView({ onLoginSuccess }) {
 
         {/* Bottom Features Grid */}
         <div className="space-y-4">
-          <div className="grid grid-cols-2 gap-3.5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             {PLATFORM_FEATURES.map((feat) => {
               const Icon = feat.icon;
               return (
@@ -562,7 +566,7 @@ export default function LoginView({ onLoginSuccess }) {
             })}
           </div>
 
-          <div className="pt-3 border-t border-[#111827]/[0.08] flex items-center justify-between text-xs text-[#4b5563]">
+          <div className="pt-3 border-t border-[#111827]/[0.08] flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-xs text-[#4b5563]">
             <span>Built for Students · Wardens · Gate Guards · Maintenance Staff</span>
             <span className="font-mono text-[#6b7280]">Blocks A–C</span>
           </div>

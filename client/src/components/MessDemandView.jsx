@@ -107,7 +107,7 @@ export default function MessDemandView({ currentUser }) {
           ))}
         </div>
 
-        <div className="flex items-center gap-1 overflow-x-auto pb-1 sm:pb-0">
+        <div className="flex items-center gap-1 overflow-x-auto max-w-full pb-1 sm:pb-0">
           {['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'].map(
             (d) => (
               <button

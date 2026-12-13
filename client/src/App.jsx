@@ -125,20 +125,20 @@ export default function App() {
       />
 
       <div className="flex-1 flex flex-col min-w-0 min-h-screen overflow-y-auto">
-        <header className="h-14 border-b border-[#ededed]/[0.08] bg-[#0f1012] px-4 sm:px-8 flex items-center justify-between sticky top-0 z-30">
-          <div className="flex items-center gap-3">
+        <header className="h-14 border-b border-[#ededed]/[0.08] bg-[#0f1012] px-4 sm:px-8 flex items-center justify-between gap-2 sticky top-0 z-30">
+          <div className="flex items-center gap-2.5 min-w-0">
             <button
               onClick={() => setMobileSidebarOpen(true)}
-              className="md:hidden p-2 rounded-lg bg-[#191b1f] border border-[#ededed]/[0.08] text-[#a1a1a6] hover:text-[#ededed] transition-colors duration-150 cursor-pointer"
+              className="md:hidden p-2 rounded-lg bg-[#191b1f] border border-[#ededed]/[0.08] text-[#a1a1a6] hover:text-[#ededed] transition-colors duration-150 cursor-pointer shrink-0"
               aria-label="Open navigation"
             >
               <Menu className="w-4 h-4" strokeWidth={1.5} />
             </button>
 
-            <div className="flex items-center gap-2 text-sm">
-              <span className="text-[#7e8088]">SmartHostel</span>
-              <ChevronRight className="w-3.5 h-3.5 text-[#7e8088]" strokeWidth={1.5} />
-              <span className="font-medium text-[#ededed]">
+            <div className="flex items-center gap-1.5 text-sm min-w-0">
+              <span className="text-[#7e8088] hidden sm:inline">SmartHostel</span>
+              <ChevronRight className="w-3.5 h-3.5 text-[#7e8088] hidden sm:inline shrink-0" strokeWidth={1.5} />
+              <span className="font-medium text-[#ededed] truncate">
                 {TAB_TITLES[activeTab] || activeTab}
               </span>
             </div>
@@ -214,7 +214,7 @@ export default function App() {
           </div>
         </header>
 
-        <main className="flex-1 p-6 sm:p-8 max-w-[1440px] w-full mx-auto animate-enter">
+        <main className="flex-1 p-4 sm:p-8 max-w-[1440px] w-full mx-auto animate-enter">
           {activeTab === 'student-hub' && (
             <StudentHub
               currentUser={currentUser}

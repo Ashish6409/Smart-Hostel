@@ -358,7 +358,7 @@ export default function RoomAllocationView({ currentUser, onSwitchRole }) {
           {/* TAB 1: VACANT ROOMS */}
           {activeTab === 'vacant' && (
             <div className="space-y-4">
-              <div className="bg-[#191b1f] border border-[#ededed]/[0.08] rounded-xl p-4 flex flex-col md:flex-row items-center justify-between gap-3">
+              <div className="bg-[#191b1f] border border-[#ededed]/[0.08] rounded-xl p-4 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
                 <div className="relative flex-1 w-full">
                   <Search
                     className="w-4 h-4 text-[#7e8088] absolute left-3 top-1/2 -translate-y-1/2"
@@ -373,8 +373,8 @@ export default function RoomAllocationView({ currentUser, onSwitchRole }) {
                   />
                 </div>
 
-                <div className="flex flex-wrap items-center gap-2 self-start md:self-auto shrink-0">
-                  <div className="flex items-center gap-1 bg-[#141518] p-1 rounded-lg border border-[#ededed]/[0.08]">
+                <div className="flex flex-wrap items-center gap-2 shrink-0 max-w-full">
+                  <div className="flex flex-wrap items-center gap-1 bg-[#141518] p-1 rounded-lg border border-[#ededed]/[0.08]">
                     {['ALL', 'Block A', 'Block B', 'Block C'].map((b) => (
                       <button
                         key={b}
@@ -631,7 +631,7 @@ export default function RoomAllocationView({ currentUser, onSwitchRole }) {
                   />
                 </div>
 
-                <div className="flex items-center gap-1.5 self-start sm:self-auto shrink-0">
+                <div className="flex flex-wrap items-center gap-1.5 self-start sm:self-auto shrink-0">
                   {['ALL', 'Block A', 'Block B', 'Block C'].map((b) => (
                     <button
                       key={b}

@@ -165,7 +165,7 @@ export default function HostelAssistantWidget({ currentUser }) {
       )}
 
       {isOpen && (
-        <div className="fixed bottom-6 right-4 sm:right-6 z-50 w-96 max-w-[calc(100vw-2rem)] h-[540px] max-h-[calc(100vh-6rem)] bg-[#191b1f] border border-[#ededed]/[0.12] rounded-2xl shadow-[0_16px_48px_rgba(0,0,0,0.55)] flex flex-col overflow-hidden animate-enter">
+        <div className="fixed bottom-4 sm:bottom-6 right-4 sm:right-6 z-50 w-96 max-w-[calc(100vw-2rem)] h-[520px] max-h-[calc(100dvh-4rem)] bg-[#191b1f] border border-[#ededed]/[0.12] rounded-2xl shadow-[0_16px_48px_rgba(0,0,0,0.55)] flex flex-col overflow-hidden animate-enter">
           <div className="bg-[#0f1012] border-b border-[#ededed]/[0.08] px-4 py-3 flex items-center justify-between">
             <div className="flex items-center gap-2.5">
               <div className="w-8 h-8 rounded-lg bg-[#191b1f] border border-[#ededed]/[0.08] flex items-center justify-center">
